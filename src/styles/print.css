@@ -1,0 +1,59 @@
+@page {
+  size: letter;
+  margin: 12mm 15mm;
+}
+
+@media print {
+  .no-print,
+  header,
+  nav {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  section,
+  article {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 8pt 0 !important;
+    margin: 0 !important;
+  }
+
+  section + section {
+    margin-top: 12pt !important;
+    padding-top: 14pt !important;
+    border-top: 1px solid #e5e7eb !important;
+  }
+
+  img {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    image-rendering: high-quality;
+    object-fit: cover;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
