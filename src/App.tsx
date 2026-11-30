@@ -1,12 +1,13 @@
 import {useEffect, useState} from 'react';
 import {AppShell} from '@astryxdesign/core/AppShell';
 import {Center} from '@astryxdesign/core/Center';
+import {Icon} from '@astryxdesign/core/Icon';
 import {HStack, VStack} from '@astryxdesign/core/Layout';
 import {Switch} from '@astryxdesign/core/Switch';
-import {Text} from '@astryxdesign/core/Text';
 import {Theme} from '@astryxdesign/core/theme';
 import {TopNav, TopNavHeading} from '@astryxdesign/core/TopNav';
-import {themes, defaultThemeSlug, type ThemeSlug} from './astryx-themes';
+import {Moon, Sun} from 'lucide-react';
+import {themes, defaultThemeSlug} from './astryx-themes';
 import {AboutSection} from './components/AboutSection';
 import {ContactFooter} from './components/ContactFooter';
 import {EducationSection} from './components/EducationSection';
@@ -15,28 +16,32 @@ import {HeroProfile} from './components/HeroProfile';
 import {SkillsSection} from './components/SkillsSection';
 import {cvData} from './data/cvData';
 
-const STORAGE_KEY = 'cv-theme-slug';
+type ColorMode = 'light' | 'dark';
 
-function getInitialTheme(): ThemeSlug {
+const STORAGE_KEY = 'cv-color-mode';
+
+function getInitialMode(): ColorMode {
   if (typeof window === 'undefined') {
-    return defaultThemeSlug;
+    return 'light';
   }
   const saved = window.localStorage.getItem(STORAGE_KEY);
-  if (saved === 'neutral' || saved === 'y2k') {
+  if (saved === 'light' || saved === 'dark') {
     return saved;
   }
-  return defaultThemeSlug;
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light';
 }
 
 export default function App() {
-  const [currentTheme, setCurrentTheme] = useState<ThemeSlug>(getInitialTheme);
+  const [mode, setMode] = useState<ColorMode>(getInitialMode);
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, currentTheme);
-  }, [currentTheme]);
+    window.localStorage.setItem(STORAGE_KEY, mode);
+  }, [mode]);
 
   return (
-    <Theme theme={themes[currentTheme]}>
+    <Theme theme={themes[defaultThemeSlug]} mode={mode}>
       <AppShell
         variant="surface"
         contentPadding={6}
@@ -46,25 +51,19 @@ export default function App() {
             heading={<TopNavHeading heading="Currículum Vitae" />}
             endContent={
               <HStack className="no-print" gap={2} vAlign="center">
-                <Text type="supporting" color="secondary">
-                  Neutral
-                </Text>
+                <Icon icon={Sun} size="sm" color="secondary" />
                 <Switch
                   label={
-                    currentTheme === 'y2k'
-                      ? 'Cambiar a tema Neutral'
-                      : 'Cambiar a tema Y2K'
+                    mode === 'dark'
+                      ? 'Cambiar a modo claro'
+                      : 'Cambiar a modo oscuro'
                   }
                   isLabelHidden
                   size="sm"
-                  value={currentTheme === 'y2k'}
-                  onChange={checked =>
-                    setCurrentTheme(checked ? 'y2k' : 'neutral')
-                  }
+                  value={mode === 'dark'}
+                  onChange={checked => setMode(checked ? 'dark' : 'light')}
                 />
-                <Text type="supporting" color="secondary">
-                  Y2K
-                </Text>
+                <Icon icon={Moon} size="sm" color="secondary" />
               </HStack>
             }
           />
